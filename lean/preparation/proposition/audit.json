@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The size and connectivity hypotheses exclude the empty graph, the singleton graph and the zero-degree case. They imply that the common degree is positive.",
+      "clause": "regular-graph-domain",
+      "conclusion": "Every graph in this domain satisfies the equivalence between admitting a proper tight host and satisfying the finite quotient criterion.",
+      "definitions": "The graph type implements simplicity and symmetric adjacency. Its neighbour subtype has the cardinality specified by the regular degree at every vertex.",
+      "dependencies": "The translation uses the Mathlib finite vertex type, simple graphs, connectedness and cardinality of finite neighbour subtypes.",
+      "hypotheses": "The graph must have at least two vertices, be connected and have constant degree. These conditions agree with Section Two and the regularity in Problem Five.",
+      "nonvacuity": "The two-vertex graph with one edge is connected and regular, so the quantified graph domain has a concrete member.",
+      "quantifiers": "The theorem is universal in the vertex count, the regular degree and the input graph. An enumeration identifies any finite vertex set of that size with the indicated finite type.",
+      "scope_and_credit": "Fokam Souop and Bitjoka set the graph conventions in Section Two and ask for the regular-graph classification in Problem Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source checks distinct pairs. On the diagonal, graph simplicity and the exclusion of zero make both sides of the Lean equivalence false.",
+      "clause": "induced-abelian-host",
+      "conclusion": "The equivalence preserves every edge and every nonedge, so the image is an induced copy as in Definition Two dot One.",
+      "definitions": "The carrier is the finite type with the displayed order, the connection set has the displayed cardinality, and the embedding is a function with an injectivity proof.",
+      "dependencies": "Any finite abelian group can be transported to the finite carrier of its cardinality. The host representation uses the additive group structure and a finite connection-set cardinality.",
+      "hypotheses": "The connection set avoids zero and is invariant under negation. The equivalence of adjacency and membership of the oriented difference is imposed for each vertex pair.",
+      "nonvacuity": "The cyclic group of order three with both nonzero elements as the connection set embeds the two-vertex single-edge graph on any two labels.",
+      "quantifiers": "The host data are existential and range over every order and every additive commutative group law on a carrier of that order. The adjacency comparison is universal in both vertices.",
+      "scope_and_credit": "Fokam Souop and Bitjoka give this host notion in Section Two. The question ranges over finite abelian groups with no cyclicity or parity condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strictly greater host order ensures a nonempty complement. The equality with positive graph degree forces host degree strictly above graph degree, so the natural subtractions express the same counts.",
+      "clause": "proper-tightness-and-floor",
+      "conclusion": "The equation is exactly the equality case of cross-edge counting for a regular induced graph. In the displayed part order the complement rows have zero internal neighbours and all host-degree neighbours in the image.",
+      "definitions": "The complement of the embedding image is the first part and the image is the second. Matrix entries count neighbours from the row part into the column part.",
+      "dependencies": "Proposition Two dot Six counts the cross edges and Lemma Six dot One identifies the equitable partition. With the witness degree as the floor parameter, the cross-edge lower bound on the extra vertices is nondecreasing in eligible degrees.",
+      "hypotheses": "The host is simple and regular because the connection set is symmetric and excludes zero. The image has the stated size and common internal degree by injectivity and induced adjacency.",
+      "nonvacuity": "A single edge in the triangle has a one-vertex independent complement, which realizes equality and the displayed quotient matrix.",
+      "quantifiers": "The strict order comparison and the counting equality apply to the same existential host and its degree. The equal-partition interpretation concerns each vertex in each part.",
+      "scope_and_credit": "The tightness definition and equitable partition come from Section Six. The floor sentence specializes Definition Two dot Seven to the degree of the witness. The Lean target uses the equivalent counting formulation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case where the host degree equals the graph order remains eligible. Equal graph and host orders and equal graph and host degrees are excluded by proper tightness.",
+      "clause": "finite-order-and-degree-search",
+      "conclusion": "A proper tight host falls in this finite range. Positivity of the graph degree bounds the complement size, and a complement vertex has all of its neighbours in the image.",
+      "definitions": "The order counts all host vertices and the degree counts connection elements. The degree of the input graph is fixed by the universal regularity condition.",
+      "dependencies": "The inequalities follow from the regular counting equation and the independent complement. The construction from the subgroup produces a simple regular host and thereby enforces parity and the other counting conditions.",
+      "hypotheses": "The candidate bounds are strict at the graph order, twice the graph order and the graph degree. The upper bound on the host degree includes equality with the graph order.",
+      "nonvacuity": "The order-three degree-two triangle hosting the single edge reaches the included upper degree bound and satisfies the strict order interval.",
+      "quantifiers": "The criterion requires one pair of integers and one subgroup for each successful graph. The lower bounds ensure the integers lie in the natural-number range used by Lean.",
+      "scope_and_credit": "These bounds follow from the source definition and Lemma Six dot One. The frozen manuscript makes them explicit to give a finite test from the input graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex compared with itself has zero difference in every quotient. The distinct-vertex condition is the requirement that prevents two different labels from collapsing.",
+      "clause": "coordinate-quotient-maps",
+      "conclusion": "The quotient provides a prescribed finite abelian group, with vertex labels given by coordinate cosets and their differences given by the defined classes.",
+      "definitions": "The coordinate vector has a one at its vertex and zeros elsewhere. The quotient map takes the difference of two such vectors to its additive coset.",
+      "dependencies": "Finite abelian group elements are killed by the group order. This permits the linear combination of host labels to define a homomorphism from the coordinate group. A quotient by the kernel identifies its image.",
+      "hypotheses": "The candidate order is greater than the input vertex count, so the modulus is positive and the finite coordinate group is well defined. The subgroup index is the cardinality of its quotient.",
+      "nonvacuity": "For the single-edge graph the coordinate group with modulus three maps onto the cyclic group of order three by sending the two coordinate vectors to distinct residues, one of them nonzero.",
+      "quantifiers": "The coordinate group is fixed by the candidate order and the input vertex set. A single additive subgroup and its quotient are shared by all vertex pairs.",
+      "scope_and_credit": "The coordinate group presentation belongs to the frozen criterion for the source classification. The paper supplies the host semantics and tightness condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs are included in the Lean nonadjacency clause. Their class is zero, and adjacency of distinct vertices together with injectivity keeps zero outside the edge classes.",
+      "clause": "distinct-labels-and-adjacency",
+      "conclusion": "The edge classes have exactly the candidate degree and supply the symmetric, zero-free connection set for which the coordinate labelling is induced.",
+      "definitions": "The edge-class set consists of the values of the quotient difference on ordered edges. Repeated values from different edges contribute just once to its cardinality.",
+      "dependencies": "Symmetry of simple-graph adjacency exchanges the two orientations and therefore negates their classes. The quotient cardinality and connection-set cardinality measure the two different finite sets.",
+      "hypotheses": "The quotient cardinality is the candidate order, nonzero differences guarantee injectivity, and a nonedge difference is required to lie outside the edge-class set.",
+      "nonvacuity": "In the triangle witness, the two orientations of the input edge give the two distinct nonzero residues. The diagonal has zero difference and does not meet them.",
+      "quantifiers": "Distinctness is imposed on every pair of unequal vertices. Edge classes collect all oriented adjacent pairs and the disjointness condition tests every pair with no adjacency.",
+      "scope_and_credit": "The separation of edges and nonedges implements Definition Two dot One. The finite quotient gives a concrete way to enforce that definition for Problem Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal formulation covers even and odd host orders and all feasible host degrees. Diagonal pairs, the positive modulus and possible equality at the degree upper bound follow the preceding clauses.",
+      "clause": "classification-both-directions",
+      "conclusion": "Both implications give the requested graph-by-graph classification. An image larger than half the host has every group element as a label difference, so all host generators occur on edges and the forward map is onto.",
+      "definitions": "The left proposition expresses actual tight induced embeddability, and the right proposition uses only the input adjacency relation and finite subgroups of explicit coordinate groups.",
+      "dependencies": "The forward comparison uses counting, the intersection of two subsets each larger than half the group, and the additive first isomorphism theorem. The reverse comparison uses the Cayley graph of the explicit quotient.",
+      "hypotheses": "The forward implication uses the strict order and degree bounds from tightness. The reverse implication uses the quotient index, label separation, edge-class cardinality and counting equality.",
+      "nonvacuity": "The single-edge graph in the triangle supplies compatible witnesses for the host and quotient conditions and checks that the classification is substantive.",
+      "quantifiers": "The equivalence is required for each graph satisfying the three domain conditions. On each side the corresponding host data or quotient witnesses are existential.",
+      "scope_and_credit": "Fokam Souop and Bitjoka ask this classification in Problem Five. Theorem Six dot Four and its converse give an earlier structural result for the odd-order generating case with host degree twice graph degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3dda0e5eaef4f96cd6c7cb5b6196447b544ab5107038dad70efc8d53f8590e0f",
+  "repository": "lean4human/L4H-20261212-030720-89EA-RegularGraphsWithTightAbelianCayleyEmbeddings",
+  "reviewer_operation": "site-review-TNR1IfkQ2KChst_3RPQxQoPyw1E1d_idxxBvZiZ00RU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem Five poses one classification in two equivalent phrasings. The clauses cover the complete graph domain, the proper tight host and its partition, the finite order and degree range, the coordinate quotient and the exact edge and nonedge test. The target requires both implications for every graph in the source domain. Counting translates the source matrix and equality, and the order and degree constraints follow from that equality with a nonempty independent complement. The criterion resolves membership through a finite test on the input graph. The cited structural theorem has additional hypotheses and supplies prior credit for its stated range.",
+  "source_digest": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3",
+  "target_id": "proposition"
+}
