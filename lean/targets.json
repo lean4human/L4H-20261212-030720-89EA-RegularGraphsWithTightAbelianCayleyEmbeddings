@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-030720-89EA-RegularGraphsWithTightAbelianCayleyEmbeddings",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the regular graphs that admit a proper tight induced embedding into a finite abelian Cayley graph. For an induced copy $U$ of $G$ in a host of order $N$ and degree $d$, put $W=\\Gamma\\setminus U$. Tightness means that $N>n$ and $(N-n)d=n(d-k)$, the equality case of the Erdős–Kelly counting bound. Equivalently, $(W,U)$ is an equitable partition with quotient matrix\n$$\n\\begin{pmatrix}0&d\\\\d-k&k\\end{pmatrix}.\n$$\nThe entry in row $i$ and column $j$ counts the neighbours in part $j$ of each vertex in part $i$.\n\nAt the witnessing host degree $d$, the equality forces the order to be the degree-based floor $\\operatorname{EK}(G;d)$.\n\nProve the following necessary and sufficient criterion. From the vertex and adjacency data of $G$, consider integers $N,d$ satisfying\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$\nFor each such pair let $M=(\\mathbb Z/N\\mathbb Z)^V$, and let $e_v$ be the coordinate vector at $v$. For an additive subgroup $L\\le M$ of index $N$, let $\\delta_{uv}=(e_u-e_v)+L$ in $M/L$. The graph admits a proper tight embedding exactly when some such $N,d,L$ satisfy all of the following conditions.\n\n- For distinct vertices $u,v$, the class $\\delta_{uv}$ is nonzero.\n- The classes $\\delta_{uv}$ for ordered adjacent pairs form a set of size $d$.\n- The class of every ordered nonadjacent pair is outside that set.",
+          "title": "Regular graphs attaining the tight Erdős–Kelly bound in abelian Cayley hosts",
+          "value": "A criterion expressed through coordinate differences in a finite additive quotient identifies the regular graphs that can meet the Erdős–Kelly counting bound with equality in a proper induced abelian Cayley embedding."
+        },
+        "zh": {
+          "statement": "分类可以紧嵌入有限阿贝尔凯莱图的正则图。设宿主的阶为 $N$、度数为 $d$，原图 $G$ 的诱导副本顶点集为 $U$，并令 $W=\\Gamma\\setminus U$。紧嵌入要求 $N>n$ 且 $(N-n)d=n(d-k)$，即 Erdős–Kelly 计数下界取等。等价地，$(W,U)$ 是一个等度划分，其商矩阵为\n$$\n\\begin{pmatrix}0&d\\\\d-k&k\\end{pmatrix}.\n$$\n第 $i$ 行第 $j$ 列给出第 $i$ 部分中每个顶点在第 $j$ 部分的邻点数。\n\n以该宿主的度数 $d$ 为度数下限时，这一取等条件使宿主的阶恰好达到 $\\operatorname{EK}(G;d)$。\n\n请证明以下充要判据。给定 $G$ 的顶点和邻接关系，考虑满足下列条件的整数 $N,d$。\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$\n对每一对这样的整数，取 $M=(\\mathbb Z/N\\mathbb Z)^V$，并以 $e_v$ 表示顶点 $v$ 对应的坐标向量。对 $M$ 中指数为 $N$ 的加法子群 $L$，记 $\\delta_{uv}=(e_u-e_v)+L$ 为 $M/L$ 中的类。$G$ 存在紧嵌入，当且仅当存在这样的 $N,d,L$ 满足以下全部条件。\n\n- 对任意不同顶点 $u,v$，类 $\\delta_{uv}$ 非零。\n- 所有有序相邻顶点对的类 $\\delta_{uv}$ 构成一个大小为 $d$ 的集合。\n- 每个有序不相邻顶点对的类都在该集合之外。",
+          "title": "在阿贝尔凯莱宿主中紧致达到 Erdős–Kelly 下界的正则图",
+          "value": "用有限加法商群中的坐标差给出充要判据，刻画哪些正则图能够在真诱导阿贝尔凯莱嵌入中使 Erdős–Kelly 计数下界取等。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem Five, the classification of regular graphs occurring as the induced part of a tight equitable partition.",
+        "path": "README.md",
+        "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Problem Five. Their Lemma Six dot One establishes the equitable partition and character obstruction. Theorem Six dot Four and the following paragraph classify tight embeddings for odd host order and host degree twice the degree of the induced graph, with the connection set generating the host group. The exact orders and structural exclusions for individual graphs in Sections Five and Six cover specific examples.",
+        "revision": "4cbe6e0ac4579bc349aa82acd4e70edde373bff1",
+        "sha256": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3"
+      },
+      "state": "preparing",
+      "target_digest": "4cdce5f285fdc7849704994eac4a4d92f8d5563ea138df17bb923dc61e0165c7"
+    }
+  }
 }
