@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple $k$-regular graph on $n=|V|\\ge 2$ vertices. A host is $\\operatorname{Cay}(\\Gamma,S)$ for a finite abelian group $\\Gamma$ and a symmetric connection set $S=-S\\subseteq \\Gamma\\setminus\\{0\\}$. Here $N=|\\Gamma|$ and $d=|S|$. An induced embedding is an injection $\\lambda\\colon V\\to\\Gamma$ such that $u$ and $v$ are adjacent in $G$ exactly when $\\lambda(u)-\\lambda(v)\\in S$, and $U=\\lambda(V)$.",
+      "id": "regular-graph-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    2 ≤ n →\n    G.Connected →\n    (∀ v : Fin n, Nat.card {w : Fin n // G.Adj v w} = k) →\n    (ekTightAbelianHost G k ↔ ekQuotientCriterion G k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite connected simple $k$-regular graph on $n=|V|\\ge 2$ vertices. A host is $\\operatorname{Cay}(\\Gamma,S)$ for a finite abelian group $\\Gamma$ and a symmetric connection set $S=-S\\subseteq \\Gamma\\setminus\\{0\\}$. Here $N=|\\Gamma|$ and $d=|S|$. An induced embedding is an injection $\\lambda\\colon V\\to\\Gamma$ such that $u$ and $v$ are adjacent in $G$ exactly when $\\lambda(u)-\\lambda(v)\\in S$, and $U=\\lambda(V)$.",
+      "id": "induced-abelian-host",
+      "lean_fragment": "def ekTightAbelianHost {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  ∃ (N : ℕ) (group : AddCommGroup (Fin N)), by\n    letI : AddCommGroup (Fin N) := group\n    exact\n      ∃ (S : Set (Fin N)) (embed : Fin n ↪ Fin N),\n        let d := Nat.card ↥S\n        n < N ∧\n        0 ∉ S ∧\n        (∀ s, s ∈ S ↔ -s ∈ S) ∧\n        (∀ u v, G.Adj u v ↔ embed u - embed v ∈ S) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the regular graphs that admit a proper tight induced embedding into a finite abelian Cayley graph. For an induced copy $U$ of $G$ in a host of order $N$ and degree $d$, put $W=\\Gamma\\setminus U$. Tightness means that $N>n$ and $(N-n)d=n(d-k)$, the equality case of the Erdős–Kelly counting bound. Equivalently, $(W,U)$ is an equitable partition with quotient matrix\n$$\n\\begin{pmatrix}0&d\\\\d-k&k\\end{pmatrix}.\n$$\nThe entry in row $i$ and column $j$ counts the neighbours in part $j$ of each vertex in part $i$.\n\nAt the witnessing host degree $d$, the equality forces the order to be the degree-based floor $\\operatorname{EK}(G;d)$.",
+      "id": "proper-tightness-and-floor",
+      "lean_fragment": "      ∃ (S : Set (Fin N)) (embed : Fin n ↪ Fin N),\n        let d := Nat.card ↥S\n        n < N ∧\n        0 ∉ S ∧\n        (∀ s, s ∈ S ↔ -s ∈ S) ∧\n        (∀ u v, G.Adj u v ↔ embed u - embed v ∈ S) ∧\n        (N - n) * d = n * (d - k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following necessary and sufficient criterion. From the vertex and adjacency data of $G$, consider integers $N,d$ satisfying\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$",
+      "id": "finite-order-and-degree-search",
+      "lean_fragment": "def ekQuotientCriterion {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  ∃ (N d : ℕ) (L : AddSubgroup (Fin n → ZMod N)),\n    n < N ∧ N < 2 * n ∧ k < d ∧ d ≤ n ∧\n    (N - n) * d = n * (d - k) ∧\n    Nat.card ((Fin n → ZMod N) ⧸ L) = N ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each such pair let $M=(\\mathbb Z/N\\mathbb Z)^V$, and let $e_v$ be the coordinate vector at $v$. For an additive subgroup $L\\le M$ of index $N$, let $\\delta_{uv}=(e_u-e_v)+L$ in $M/L$. The graph admits a proper tight embedding exactly when some such $N,d,L$ satisfy all of the following conditions.",
+      "id": "coordinate-quotient-maps",
+      "lean_fragment": "def ekVertexVector (n N : ℕ) (v : Fin n) : Fin n → ZMod N :=\n  fun x => if x = v then 1 else 0\n\ndef ekDifference {n N : ℕ} (L : AddSubgroup (Fin n → ZMod N))\n    (u v : Fin n) : (Fin n → ZMod N) ⧸ L :=\n  QuotientAddGroup.mk' L (ekVertexVector n N u - ekVertexVector n N v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- For distinct vertices $u,v$, the class $\\delta_{uv}$ is nonzero.\n- The classes $\\delta_{uv}$ for ordered adjacent pairs form a set of size $d$.\n- The class of every ordered nonadjacent pair is outside that set.",
+      "id": "distinct-labels-and-adjacency",
+      "lean_fragment": "    Nat.card ((Fin n → ZMod N) ⧸ L) = N ∧\n    (∀ u v : Fin n, u ≠ v → ekDifference L u v ≠ 0) ∧\n    (∀ u v : Fin n, ¬ G.Adj u v → ekDifference L u v ∉ ekEdgeClasses G L) ∧\n    Nat.card ↥(ekEdgeClasses G L) = d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following necessary and sufficient criterion. From the vertex and adjacency data of $G$, consider integers $N,d$ satisfying\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$\nFor each such pair let $M=(\\mathbb Z/N\\mathbb Z)^V$, and let $e_v$ be the coordinate vector at $v$. For an additive subgroup $L\\le M$ of index $N$, let $\\delta_{uv}=(e_u-e_v)+L$ in $M/L$. The graph admits a proper tight embedding exactly when some such $N,d,L$ satisfy all of the following conditions.\n\n- For distinct vertices $u,v$, the class $\\delta_{uv}$ is nonzero.\n- The classes $\\delta_{uv}$ for ordered adjacent pairs form a set of size $d$.\n- The class of every ordered nonadjacent pair is outside that set.",
+      "id": "classification-both-directions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    2 ≤ n →\n    G.Connected →\n    (∀ v : Fin n, Nat.card {w : Fin n // G.Adj v w} = k) →\n    (ekTightAbelianHost G k ↔ ekQuotientCriterion G k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4cbe6e0ac4579bc349aa82acd4e70edde373bff1",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition asks for a test using the original graph alone. It bounds the candidate orders and degrees, then tests coordinate differences in finite additive quotients for injectivity, preservation of adjacency and the required connection-set size.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Problem Five. Their tightness lemma provides the equitable partition and character obstruction. Their odd-order theorem and its converse describe the case where the connecting elements generate the host group and the host degree is twice the input degree.",
+      "motivation": "Equality in the Erdős–Kelly count makes the vertices outside a regular induced graph independent and fixes how they connect to the induced graph. This raises the question of which regular graphs can occur in that equality case in an abelian Cayley host.",
+      "statement": "Classify the regular graphs that admit a proper tight induced embedding into a finite abelian Cayley graph. For an induced copy $U$ of $G$ in a host of order $N$ and degree $d$, put $W=\\Gamma\\setminus U$. Tightness means that $N>n$ and $(N-n)d=n(d-k)$, the equality case of the Erdős–Kelly counting bound. Equivalently, $(W,U)$ is an equitable partition with quotient matrix\n$$\n\\begin{pmatrix}0&d\\\\d-k&k\\end{pmatrix}.\n$$\nThe entry in row $i$ and column $j$ counts the neighbours in part $j$ of each vertex in part $i$.\n\nAt the witnessing host degree $d$, the equality forces the order to be the degree-based floor $\\operatorname{EK}(G;d)$.\n\nProve the following necessary and sufficient criterion. From the vertex and adjacency data of $G$, consider integers $N,d$ satisfying\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$\nFor each such pair let $M=(\\mathbb Z/N\\mathbb Z)^V$, and let $e_v$ be the coordinate vector at $v$. For an additive subgroup $L\\le M$ of index $N$, let $\\delta_{uv}=(e_u-e_v)+L$ in $M/L$. The graph admits a proper tight embedding exactly when some such $N,d,L$ satisfy all of the following conditions.\n\n- For distinct vertices $u,v$, the class $\\delta_{uv}$ is nonzero.\n- The classes $\\delta_{uv}$ for ordered adjacent pairs form a set of size $d$.\n- The class of every ordered nonadjacent pair is outside that set.",
+      "title": "Regular graphs attaining the tight Erdős–Kelly bound in abelian Cayley hosts"
+    },
+    "zh": {
+      "contribution": "冻结命题要求从原图本身给出有限判据。先界定候选的宿主阶数和度数，再检查有限加法商群中的坐标差是否给出单射、保持邻接与非邻接，并产生指定大小的连接集。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 提出问题五。他们的紧嵌入引理给出等度划分与特征标障碍。奇数阶定理及其逆命题刻画连接集生成宿主群且宿主度数为原图度数两倍的情形。",
+      "motivation": "Erdős–Kelly 计数取等时，正则诱导子图的补集是独立集，两个部分之间的邻点数也随之确定。原题询问哪些正则图能在有限阿贝尔凯莱宿主中实现这一取等情形。",
+      "statement": "分类可以紧嵌入有限阿贝尔凯莱图的正则图。设宿主的阶为 $N$、度数为 $d$，原图 $G$ 的诱导副本顶点集为 $U$，并令 $W=\\Gamma\\setminus U$。紧嵌入要求 $N>n$ 且 $(N-n)d=n(d-k)$，即 Erdős–Kelly 计数下界取等。等价地，$(W,U)$ 是一个等度划分，其商矩阵为\n$$\n\\begin{pmatrix}0&d\\\\d-k&k\\end{pmatrix}.\n$$\n第 $i$ 行第 $j$ 列给出第 $i$ 部分中每个顶点在第 $j$ 部分的邻点数。\n\n以该宿主的度数 $d$ 为度数下限时，这一取等条件使宿主的阶恰好达到 $\\operatorname{EK}(G;d)$。\n\n请证明以下充要判据。给定 $G$ 的顶点和邻接关系，考虑满足下列条件的整数 $N,d$。\n$$\nn<N<2n,\\qquad k<d\\le n,\\qquad (N-n)d=n(d-k).\n$$\n对每一对这样的整数，取 $M=(\\mathbb Z/N\\mathbb Z)^V$，并以 $e_v$ 表示顶点 $v$ 对应的坐标向量。对 $M$ 中指数为 $N$ 的加法子群 $L$，记 $\\delta_{uv}=(e_u-e_v)+L$ 为 $M/L$ 中的类。$G$ 存在紧嵌入，当且仅当存在这样的 $N,d,L$ 满足以下全部条件。\n\n- 对任意不同顶点 $u,v$，类 $\\delta_{uv}$ 非零。\n- 所有有序相邻顶点对的类 $\\delta_{uv}$ 构成一个大小为 $d$ 的集合。\n- 每个有序不相邻顶点对的类都在该集合之外。",
+      "title": "在阿贝尔凯莱宿主中紧致达到 Erdős–Kelly 下界的正则图"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030720-89EA-RegularGraphsWithTightAbelianCayleyEmbeddings",
+  "review_scope": {
+    "boundary_cases": "Connectivity on at least two vertices ensures positive graph degree. The complement is nonempty, the host degree may equal the graph order, and zero diagonal differences satisfy the nonedge condition automatically.",
+    "correspondence": {
+      "conclusion": "The graph admits a proper tight host exactly when a candidate order and degree and an additive subgroup of the prescribed index meet the injectivity, nonedge separation and edge-class cardinality requirements.",
+      "correspondence": "Regular cross-edge counting identifies the equation with the source partition. The bounded finite quotient criterion is an explicit candidate classification using only the graph and its adjacency data.",
+      "definitions": "The Lean host uses a finite additive commutative group, a symmetric set avoiding zero, an injective labelling and the adjacency equivalence. On the criterion side, unit coordinates and their coset differences determine the edge classes.",
+      "hypotheses": "The input graph is finite, connected, simple, regular and has at least two vertices. The host is finite abelian. Strictly greater host order and equality in the cross-edge count specify tightness.",
+      "reviewer": "site-review-TNR1IfkQ2KChst_3RPQxQoPyw1E1d_idxxBvZiZ00RU",
+      "scope": "The equivalence addresses all graphs covered by the source and all feasible host orders and degrees. The degree-based floor is evaluated at the witnessing degree. The published odd-order structural theorem supplies prior credit for its restricted case.",
+      "source_statement": "Section Eight, Problem Five, asks exactly which regular graphs arise as the induced part of the equitable partition associated with a proper tight embedding in a finite abelian Cayley host."
+    },
+    "dependencies": "The statement imports Mathlib. The source comparison uses the graph conventions, the cross-edge counting proposition and the tightness lemma. The quotient comparison uses finite group exponent, the additive first isomorphism theorem and Cayley adjacency.",
+    "domains": "All graph parameters are natural numbers, the graph vertex carrier is finite, and any finite abelian host group can be transported to the finite type of the same size. Positive candidate modulus makes each subgroup search finite.",
+    "nonvacuity": "The two-vertex single-edge graph in the cyclic Cayley triangle gives a positive instance and reaches the included upper degree bound. The corresponding coordinate quotient maps two unit vectors to distinct residues.",
+    "preparer": "site-publication-4cbe6e0ac4579bc349aa82acd4e70edde373bff1",
+    "reviewer": "site-review-TNR1IfkQ2KChst_3RPQxQoPyw1E1d_idxxBvZiZ00RU",
+    "source_sha256": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3",
+    "target_digest": "4cdce5f285fdc7849704994eac4a4d92f8d5563ea138df17bb923dc61e0165c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem Five, the classification of regular graphs occurring as the induced part of a tight equitable partition.",
+    "path": "README.md",
+    "prior_credit": "Rigobert Fokam Souop and Laurent Bitjoka posed Problem Five. Their Lemma Six dot One establishes the equitable partition and character obstruction. Theorem Six dot Four and the following paragraph classify tight embeddings for odd host order and host degree twice the degree of the induced graph, with the connection set generating the host group. The exact orders and structural exclusions for individual graphs in Sections Five and Six cover specific examples.",
+    "revision": "4cbe6e0ac4579bc349aa82acd4e70edde373bff1",
+    "sha256": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3"
+  },
+  "source_digest": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3",
+  "sources": {
+    "README.md": {
+      "sha256": "353ff76e78e24141c185521d0e96a3f1034ec74dac2bbe376f21e0a8097c48a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ekTightAbelianHost {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  ∃ (N : ℕ) (group : AddCommGroup (Fin N)), by\n    letI : AddCommGroup (Fin N) := group\n    exact\n      ∃ (S : Set (Fin N)) (embed : Fin n ↪ Fin N),\n        let d := Nat.card ↥S\n        n < N ∧\n        0 ∉ S ∧\n        (∀ s, s ∈ S ↔ -s ∈ S) ∧\n        (∀ u v, G.Adj u v ↔ embed u - embed v ∈ S) ∧\n        (N - n) * d = n * (d - k)\n\ndef ekVertexVector (n N : ℕ) (v : Fin n) : Fin n → ZMod N :=\n  fun x => if x = v then 1 else 0\n\ndef ekDifference {n N : ℕ} (L : AddSubgroup (Fin n → ZMod N))\n    (u v : Fin n) : (Fin n → ZMod N) ⧸ L :=\n  QuotientAddGroup.mk' L (ekVertexVector n N u - ekVertexVector n N v)\n\ndef ekEdgeClasses {n N : ℕ} (G : SimpleGraph (Fin n))\n    (L : AddSubgroup (Fin n → ZMod N)) : Set ((Fin n → ZMod N) ⧸ L) :=\n  {q | ∃ u v : Fin n, G.Adj u v ∧ ekDifference L u v = q}\n\ndef ekQuotientCriterion {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : Prop :=\n  ∃ (N d : ℕ) (L : AddSubgroup (Fin n → ZMod N)),\n    n < N ∧ N < 2 * n ∧ k < d ∧ d ≤ n ∧\n    (N - n) * d = n * (d - k) ∧\n    Nat.card ((Fin n → ZMod N) ⧸ L) = N ∧\n    (∀ u v : Fin n, u ≠ v → ekDifference L u v ≠ 0) ∧\n    (∀ u v : Fin n, ¬ G.Adj u v → ekDifference L u v ∉ ekEdgeClasses G L) ∧\n    Nat.card ↥(ekEdgeClasses G L) = d\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ) (G : SimpleGraph (Fin n)),\n    2 ≤ n →\n    G.Connected →\n    (∀ v : Fin n, Nat.card {w : Fin n // G.Adj v w} = k) →\n    (ekTightAbelianHost G k ↔ ekQuotientCriterion G k)\n",
+    "state": "preparing",
+    "target_digest": "4cdce5f285fdc7849704994eac4a4d92f8d5563ea138df17bb923dc61e0165c7"
+  },
+  "target_id": "proposition"
+}
